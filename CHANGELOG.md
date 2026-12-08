@@ -6,6 +6,11 @@
   without fibers, as on other targets without fiber support. Targets without
   POSIX file modes report default permissions, and the tests that set modes
   are skipped there. CI compiles the tests for `wasm32-wasi`.
+- `Dir.realPath`, `Dir.realPathFile`, and `File.realPath` now work in
+  simulation. They return absolute paths under the logical root `/`, which is
+  the current directory, and follow a file across `rename`. A missing or
+  removed path reports `FileNotFound`. A buffer that is too short reports
+  `NameTooLong`. They previously reported `OperationUnsupported`.
 
 ## v0.9.0 - 2026-11-12
 
