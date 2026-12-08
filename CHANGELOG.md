@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+- **The simulator compiles for WASI.** On `wasm32-wasi`, simulations run
+  without fibers, as on other targets without fiber support. Targets without
+  POSIX file modes report default permissions, and the tests that set modes
+  are skipped there. CI compiles the tests for `wasm32-wasi`.
+
 ## v0.9.0 - 2026-11-12
 
 The honest network. Faults no longer turn into invented errors, and endpoints
